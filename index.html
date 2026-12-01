@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NÔR · Salón de belleza en La Felguera (Langreo) · Uñas, micropigmentación y formaciones</title>
+<meta name="description" content="NÔR by Normarys: manicura, pedicura, uñas de gel y acrílico, micropigmentación de cejas, pestañas y peluquería en La Felguera, Langreo. Reserva tu cita online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ====== CAMBIA AQUÍ EL ENLACE DE SQUARE COMPLETO ====== */
+  :root{
+    --cream:#f6f1ea;
+    --sand:#e9dfd2;
+    --beige:#d8c6b0;
+    --gold:#b08d5b;
+    --gold-dark:#8c6b3f;
+    --ink:#2a2420;
+    --muted:#7a6d62;
+    --white:#fffdfa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Jost',sans-serif;font-weight:300;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .serif{font-family:'Cormorant Garamond',serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.1;margin:.4em 0 .5em}
+  h2 em{font-style:italic;color:var(--gold-dark)}
+  .btn{display:inline-flex;align-items:center;gap:.6em;padding:15px 30px;border-radius:999px;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;transition:.3s}
+  .btn-gold{background:var(--gold);color:var(--white)}
+  .btn-gold:hover{background:var(--gold-dark)}
+  .btn-line{border:1px solid var(--gold);color:var(--gold-dark)}
+  .btn-line:hover{background:var(--gold);color:var(--white)}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.35s;padding:18px 0}
+  nav.scrolled{background:rgba(246,241,234,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(176,141,91,.2);padding:12px 0}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:1.9rem;letter-spacing:.12em;line-height:1}
+  .logo small{display:block;font-family:'Jost';font-size:.5rem;letter-spacing:.42em;color:var(--muted);margin-top:4px;text-align:center}
+  .menu{display:flex;gap:34px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+  .menu a:hover{color:var(--gold)}
+  .nav-cta{padding:11px 22px;font-size:.72rem}
+  .burger{display:none;background:none;border:0;cursor:pointer;width:28px;height:18px;position:relative}
+  .burger span{position:absolute;left:0;right:0;height:1.5px;background:var(--ink);transition:.3s}
+  .burger span:nth-child(1){top:0}.burger span:nth-child(2){top:8px}.burger span:nth-child(3){top:16px}
+  .mobile-menu{display:none}
+
+  /* HERO */
+  .hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;
+    background:radial-gradient(ellipse at 30% 20%,#fbf7f1 0%,transparent 60%),radial-gradient(ellipse at 80% 90%,#e3d4c1 0%,transparent 55%),var(--sand)}
+  .hero::before{content:"";position:absolute;inset:0;opacity:.35;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .33 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .hero-inner{position:relative;padding:120px 24px 80px}
+  .hero-logo{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(5rem,18vw,10.5rem);letter-spacing:.1em;line-height:.9;color:var(--ink)}
+  .hero-sub{font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+  .hero-line{width:60px;height:1px;background:var(--gold);margin:34px auto}
+  .hero-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.4rem,3.5vw,2rem);color:var(--gold-dark);margin-bottom:38px}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .sparkle{position:absolute;color:var(--gold);opacity:.7;animation:tw 3.5s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:.85;transform:scale(1)}}
+  .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:.65rem;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+
+  section{padding:110px 0}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .about-img{aspect-ratio:4/5;border-radius:220px 220px 6px 6px;background:linear-gradient(160deg,#e7d9c7,#cdb699);position:relative;overflow:hidden}
+  .about-img .ph{position:absolute;inset:0;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:5rem;color:rgba(255,255,255,.6);letter-spacing:.1em}
+  .about p{color:var(--muted);margin-bottom:1.1em;font-size:1.02rem}
+  .about .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.6rem;color:var(--gold-dark);margin:26px 0;line-height:1.3}
+  .stats{display:flex;gap:40px;margin-top:30px;padding-top:30px;border-top:1px solid var(--beige)}
+  .stats div b{display:block;font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:500;color:var(--ink)}
+  .stats div span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+  /* SERVICES */
+  .services{background:var(--white)}
+  .center{text-align:center;max-width:620px;margin:0 auto 60px}
+  .center p{color:var(--muted)}
+  .tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:46px}
+  .tab{background:none;border:1px solid var(--beige);border-radius:999px;padding:10px 22px;font-family:'Jost';font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;color:var(--muted);transition:.25s}
+  .tab.active,.tab:hover{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .panel{display:none;max-width:780px;margin:0 auto}
+  .panel.active{display:block;animation:fade .5s}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .item{display:flex;align-items:baseline;gap:14px;padding:22px 0;border-bottom:1px solid var(--sand)}
+  .item-name{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:500}
+  .item-desc{display:block;font-size:.88rem;color:var(--muted);margin-top:3px;font-family:'Jost'}
+  .item-dots{flex:1;border-bottom:1px dotted var(--beige);transform:translateY(-6px);min-width:20px}
+  .item-price{font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--gold-dark);white-space:nowrap}
+  .item-time{font-size:.75rem;color:var(--muted);display:block;text-align:right;letter-spacing:.05em}
+  .services-cta{text-align:center;margin-top:50px}
+
+  /* GALLERY */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px}
+  .g{border-radius:6px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:18px;color:var(--white);background-size:cover;background-position:center}
+  .g::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(42,36,32,.55),transparent 55%)}
+  .g span{position:relative;z-index:1;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem}
+  .g.tall{grid-row:span 2}.g.wide{grid-column:span 2}
+  .g1{background:linear-gradient(150deg,#8e1f24,#c9454b 55%,#f1d3cf)}
+  .g2{background:linear-gradient(160deg,#e9dccb,#c8ad8c)}
+  .g3{background:linear-gradient(140deg,#d9c3a7,#a98762)}
+  .g4{background:linear-gradient(160deg,#f2e6df,#d7b7a8)}
+  .g5{background:linear-gradient(150deg,#3d3029,#7b6352)}
+  .g6{background:linear-gradient(150deg,#e5d6c3,#bfa27d)}
+  .ig-link{text-align:center;margin-top:40px}
+
+  /* FORMACIONES */
+  .formaciones{background:var(--ink);color:var(--cream);position:relative;overflow:hidden}
+  .formaciones h2{color:var(--cream)}
+  .formaciones h2 em{color:var(--beige)}
+  .form-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+  .form-grid p{color:#c9bcae;margin-bottom:1.2em}
+  .courses{display:grid;gap:16px}
+  .course{border:1px solid rgba(216,198,176,.25);border-radius:6px;padding:26px 28px;transition:.3s}
+  .course:hover{border-color:var(--gold);background:rgba(176,141,91,.07)}
+  .course h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.5rem;color:var(--white)}
+  .course p{font-size:.9rem;margin:6px 0 0}
+  .course .tag{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+  .formaciones .btn-line{color:var(--beige);border-color:var(--beige)}
+  .formaciones .btn-line:hover{background:var(--beige);color:var(--ink)}
+
+  /* RESERVA */
+  .reserva{text-align:center;background:radial-gradient(ellipse at center,#fbf7f1,var(--sand))}
+  .reserva p{color:var(--muted);max-width:520px;margin:0 auto 36px}
+  .reserva .hero-btns{margin-bottom:10px}
+
+  /* CONTACTO */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--white);border-radius:8px;overflow:hidden;box-shadow:0 20px 60px -30px rgba(42,36,32,.25)}
+  .contact-info{padding:56px}
+  .contact-info h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:2.2rem;margin-bottom:24px}
+  .ci{display:flex;gap:16px;margin-bottom:22px;align-items:flex-start}
+  .ci svg{flex:0 0 20px;margin-top:4px;color:var(--gold)}
+  .ci b{display:block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+  .map{min-height:380px;background:var(--sand)}
+  .map iframe{width:100%;height:100%;border:0;filter:grayscale(.6) sepia(.25)}
+
+  footer{padding:50px 0 110px;text-align:center;color:var(--muted);font-size:.8rem}
+  footer .logo{font-size:2.4rem;color:var(--ink);margin-bottom:14px}
+
+  /* FLOATING BOOK */
+  .float-book{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);z-index:60;box-shadow:0 10px 30px -8px rgba(140,107,63,.6);transition:.4s}
+  .float-book.show{transform:translateX(-50%) translateY(0)}
+  .wa{position:fixed;right:18px;bottom:18px;z-index:61;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px -6px rgba(0,0,0,.35)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .menu,.nav-cta{display:none}
+    .burger{display:block}
+    .mobile-menu{position:fixed;inset:0;background:var(--cream);z-index:49;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;font-family:'Cormorant Garamond',serif;font-size:2rem;opacity:0;pointer-events:none;transition:.35s}
+    .mobile-menu.open{opacity:1;pointer-events:auto}
+    .about,.form-grid,.contact{grid-template-columns:1fr;gap:44px}
+    .about-img{max-width:380px;margin:0 auto;width:100%}
+    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:190px}
+    .g.wide{grid-column:span 2}
+    section{padding:80px 0}
+    .contact-info{padding:38px 28px}
+    .item-name,.item-price{font-size:1.25rem}
+    .stats{gap:26px}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="logo">NÔR<small>SALÓN DE BELLEZA</small></a>
+    <div class="menu">
+      <a href="#nosotros">El salón</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#formaciones">Formaciones</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a href="#" class="btn btn-gold nav-cta js-book">Reservar cita</a>
+    <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mmenu">
+  <a href="#nosotros">El salón</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#trabajos">Trabajos</a>
+  <a href="#formaciones">Formaciones</a>
+  <a href="#contacto">Contacto</a>
+  <a href="#" class="btn btn-gold js-book" style="font-family:Jost;font-size:.8rem">Reservar cita</a>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="inicio">
+  <svg class="sparkle" style="top:22%;left:18%" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z"/></svg>
+  <svg class="sparkle" style="top:30%;right:16%;animation-delay:1.2s" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z"/></svg>
+  <svg class="sparkle" style="bottom:26%;left:24%;animation-delay:2s" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z"/></svg>
+  <div class="hero-inner">
+    <div class="eyebrow">by Normarys · La Felguera</div>
+    <h1 class="hero-logo" style="margin-top:22px">NÔR</h1>
+    <div class="hero-sub">Uñas · Micropigmentación · Formaciones</div>
+    <div class="hero-line"></div>
+    <p class="hero-tag">Tu nuevo salón favorito</p>
+    <div class="hero-btns">
+      <a href="#" class="btn btn-gold js-book">Reservar cita</a>
+      <a href="#servicios" class="btn btn-line">Ver servicios</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Desliza</div>
+</header>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="wrap about">
+    <div class="about-img reveal"><div class="ph">N</div></div>
+    <div class="reveal">
+      <div class="eyebrow">El salón</div>
+      <h2>Un día lo sueñas<br>y al otro <em>lo logras</em></h2>
+      <p>NÔR nace en La Felguera como un espacio pensado para ti: tranquilo, cuidado al detalle y con un trabajo hecho sin prisas.</p>
+      <p>Manicura, pedicura, uñas de gel y acrílico, micropigmentación de cejas, pestañas y peluquería. Todo en un mismo sitio.</p>
+      <p class="quote">"En tu trabajo te ven tus uñas."</p>
+      <div class="stats">
+        <div><b>+10</b><span>Servicios</span></div>
+        <div><b>1</b><span>Salón nuevo</span></div>
+        <div><b>100%</b><span>Detalle</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow">Carta de servicios</div>
+      <h2>Servicios &amp; <em>precios</em></h2>
+      <p>Elige tu servicio y reserva online en segundos.</p>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-t="manos">Manos</button>
+      <button class="tab" data-t="pies">Pies</button>
+      <button class="tab" data-t="cejas">Cejas &amp; pestañas</button>
+      <button class="tab" data-t="pelo">Peluquería</button>
+    </div>
+
+    <div class="panel active" id="manos">
+      <div class="item"><div><span class="item-name">Manicura + esmalte tradicional</span></div><span class="item-dots"></span><div><span class="item-price">18 €</span><span class="item-time">30 min</span></div></div>
+      <div class="item"><div><span class="item-name">Manicura con semipermanente</span></div><span class="item-dots"></span><div><span class="item-price">25 €</span><span class="item-time">1 h</span></div></div>
+      <div class="item"><div><span class="item-name">Uñas de gel o acrílico</span><span class="item-desc">Primera puesta · nail art sencillo incluido</span></div><span class="item-dots"></span><div><span class="item-price">40 €</span><span class="item-time">1 h 30 min</span></div></div>
+      <div class="item"><div><span class="item-name">Relleno de gel o acrílico</span><span class="item-desc">Nail art sencillo incluido</span></div><span class="item-dots"></span><div><span class="item-price">30 €</span><span class="item-time">1 h</span></div></div>
+      <div class="item"><div><span class="item-name">Retirada de semipermanente</span></div><span class="item-dots"></span><div><span class="item-price">Gratis</span><span class="item-time">15 min</span></div></div>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:18px;text-align:center">Diseños de nail art elaborados: +5 a 10 €, se acuerda antes de empezar.</p>
+    </div>
+
+    <div class="panel" id="pies">
+      <div class="item"><div><span class="item-name">Pedicura + esmaltado tradicional</span></div><span class="item-dots"></span><div><span class="item-price">20 €</span><span class="item-time">45 min</span></div></div>
+      <div class="item"><div><span class="item-name">Pedicura con semipermanente</span></div><span class="item-dots"></span><div><span class="item-price">28 €</span><span class="item-time">1 h 15 min</span></div></div>
+      <div class="item"><div><span class="item-name">Pedicura de spa</span><span class="item-desc">Durezas, cutículas e hidratación · 25 € mayores de 65 (miércoles y jueves por la mañana)</span></div><span class="item-dots"></span><div><span class="item-price">30 €</span><span class="item-time">1 h</span></div></div>
+    </div>
+
+    <div class="panel" id="cejas">
+      <div class="item"><div><span class="item-name">Micropigmentación de cejas</span><span class="item-desc">Cejas naturales y definidas que duran</span></div><span class="item-dots"></span><div><span class="item-price">Consultar</span></div></div>
+      <div class="item"><div><span class="item-name">Diseño de cejas</span></div><span class="item-dots"></span><div><span class="item-price">Consultar</span></div></div>
+      <div class="item"><div><span class="item-name">Pestañas</span></div><span class="item-dots"></span><div><span class="item-price">Consultar</span></div></div>
+    </div>
+
+    <div class="panel" id="pelo">
+      <div class="item"><div><span class="item-name">Corte y peinado</span></div><span class="item-dots"></span><div><span class="item-price">Consultar</span></div></div>
+      <div class="item"><div><span class="item-name">Color y tratamientos</span></div><span class="item-dots"></span><div><span class="item-price">Consultar</span></div></div>
+    </div>
+
+    <div class="services-cta"><a href="#" class="btn btn-gold js-book">Reservar mi cita</a></div>
+  </div>
+</section>
+
+<!-- TRABAJOS -->
+<section id="trabajos">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow">Nuestro trabajo</div>
+      <h2>Detalles que <em>se notan</em></h2>
+    </div>
+    <div class="gallery reveal">
+      <div class="g g1 tall"><span>Navidad en rojo</span></div>
+      <div class="g g2"><span>Nude elegante</span></div>
+      <div class="g g3"><span>Cejas micro</span></div>
+      <div class="g g5 tall"><span>El salón</span></div>
+      <div class="g g4 wide"><span>French con detalle</span></div>
+      <div class="g g6"><span>Pedicura spa</span></div>
+      <div class="g g2"><span>Gel natural</span></div>
+    </div>
+    <div class="ig-link"><a class="btn btn-line" href="https://www.instagram.com/nor.bynormarys/" target="_blank" rel="noopener">Ver más en Instagram</a></div>
+  </div>
+</section>
+
+<!-- FORMACIONES -->
+<section class="formaciones" id="formaciones">
+  <div class="wrap form-grid">
+    <div class="reveal">
+      <div class="eyebrow">Academia NÔR</div>
+      <h2>Aprende con <em>nosotras</em></h2>
+      <p>Formaciones prácticas en grupos reducidos para que salgas trabajando con seguridad desde el primer día.</p>
+      <p>Pregúntanos por las próximas fechas y reserva tu plaza.</p>
+      <a href="#" class="btn btn-line js-wa" style="margin-top:10px">Pedir información</a>
+    </div>
+    <div class="courses reveal">
+      <div class="course"><span class="tag">Curso</span><h3>Uñas de gel y acrílico</h3><p>Desde la preparación hasta el acabado perfecto.</p></div>
+      <div class="course"><span class="tag">Curso</span><h3>Micropigmentación de cejas</h3><p>Técnica, diseño y práctica con modelo.</p></div>
+      <div class="course"><span class="tag">Curso</span><h3>Manicura semipermanente</h3><p>Ideal para empezar en el mundo de las uñas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVA -->
+<section class="reserva">
+  <div class="wrap reveal">
+    <div class="eyebrow">Reserva online</div>
+    <h2>Tu momento <em>te espera</em></h2>
+    <p>Elige servicio, día y hora en un minuto. O escríbenos y te buscamos hueco.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn btn-gold js-book">Reservar cita</a>
+      <a href="#" class="btn btn-line js-wa">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="contact-info">
+        <div class="eyebrow">Visítanos</div>
+        <h3>Te esperamos en NÔR</h3>
+        <div class="ci"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Dirección</b>C/ Doctor Fleming 2<br>La Felguera (Langreo), Asturias</div></div>
+        <div class="ci"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg><div><b>Teléfono</b><a href="tel:+34614159636">614 159 636</a></div></div>
+        <div class="ci"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><div><b>Instagram</b><a href="https://www.instagram.com/nor.bynormarys/" target="_blank" rel="noopener">@nor.bynormarys</a></div></div>
+        <a href="#" class="btn btn-gold js-book" style="margin-top:12px">Reservar cita</a>
+      </div>
+      <div class="map">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa NÔR"
+          src="https://www.google.com/maps?q=Calle+Doctor+Fleming+2,+La+Felguera,+Langreo&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">NÔR</div>
+  <p>Uñas · Micropigmentación · Formaciones<br>La Felguera (Langreo) · © 2026</p>
+</footer>
+
+<a href="#" class="btn btn-gold float-book js-book" id="floatBook">Reservar cita</a>
+<a href="#" class="wa js-wa" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 1012 0z"/></svg></a>
+
+<script>
+  // ===== CONFIGURA AQUÍ =====
+  const SQUARE_URL = "https://squareup.com/appointments/book/L1ZQBPP"; // ← pega el enlace COMPLETO de Square
+  const WA_URL = "https://wa.me/34614159636?text=" + encodeURIComponent("¡Hola NÔR! Me gustaría información 😊");
+
+  document.querySelectorAll('.js-book').forEach(a=>{a.href=SQUARE_URL;a.target="_blank";a.rel="noopener"});
+  document.querySelectorAll('.js-wa').forEach(a=>{a.href=WA_URL;a.target="_blank";a.rel="noopener"});
+
+  const nav=document.getElementById('nav'),fb=document.getElementById('floatBook');
+  addEventListener('scroll',()=>{
+    nav.classList.toggle('scrolled',scrollY>40);
+    fb.classList.toggle('show',scrollY>innerHeight*.8 && innerWidth<860);
+  });
+
+  const burger=document.getElementById('burger'),mm=document.getElementById('mmenu');
+  burger.onclick=()=>mm.classList.toggle('open');
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+
+  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');document.getElementById(t.dataset.t).classList.add('active');
+  });
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
